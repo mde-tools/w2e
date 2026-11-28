@@ -1,0 +1,103 @@
+﻿<Window x:Class="w2e.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:w2e"
+        mc:Ignorable="d"
+        Title="" Height="164" Width="900" MinHeight="187" WindowStartupLocation="CenterScreen"
+        Icon="image/w2e.ico"
+        ResizeMode="CanResizeWithGrip"
+        Loaded="WindowLoaded"
+        Closed="WindowClosed">
+    <Grid Margin="5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/><!-- 0.メニューバー -->
+            <RowDefinition Height="5"/><!-- 1. 余白 -->
+            <RowDefinition Height="Auto"/><!-- 2. 読込ファイル指定, 出力フォーマット選択 -->
+            <RowDefinition Height="5"/><!-- 3. 余白 -->
+            <RowDefinition Height="Auto"/><!-- 4. 操作ボタン -->
+            <RowDefinition Height="5"/><!-- 5. 余白 -->
+            <RowDefinition Height="Auto"/><!-- 6. プログレスバー -->
+            <RowDefinition Height="5"/><!-- 7. 余白 -->
+            <RowDefinition Height="*"/><!-- 8. ログ表示 -->
+        </Grid.RowDefinitions>
+
+        <!-- 0.メニューバー -->
+        <Menu Grid.Row="0" Background="White">
+            <MenuItem Header="{x:Static local:Loc.MenuFile}" Padding="2,0,5,0">
+                <MenuItem Header="{x:Static local:Loc.MenuExit}" Click="MenuExitClick"/>
+            </MenuItem>
+            <MenuItem Header="{x:Static local:Loc.MenuAbout}" Click="MenuVersionClick"/>
+        </Menu>
+
+        <!-- 1. 余白 -->
+
+        <!-- 2. 読込ファイル指定, 出力フォーマット選択 -->
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/><!-- 0-0. 読込ファイル指定-->
+                <RowDefinition Height="Auto"/><!-- 0-1. 出力フォーマット選択 -->
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 0-0. 読込ファイル指定-->
+            <Label Grid.Row="0" Grid.Column="0" Content="{x:Static local:Loc.LabelWordFile}" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+            <TextBox Grid.Row="0" Grid.Column="1" x:Name="m_wordPath" VerticalContentAlignment="Center" BorderThickness="1,1,0,1" TextChanged="WordPathChanged"/>
+            <Button Grid.Row="0" Grid.Column="2" Content="..." Padding="5,0" Click="BtnOpenFileClick"/>
+
+            <!-- 0-1. 出力フォーマット選択 -->
+            <Label Grid.Row="2" Grid.Column="0" Content="{x:Static local:Loc.LabelOutputFormat}" VerticalAlignment="Center" HorizontalAlignment="Left"/>
+            <StackPanel Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" VerticalAlignment="Center" Orientation="Horizontal" Margin="0,3,0,0">
+                <Grid Width="10"/>
+                <RadioButton x:Name="m_excel" GroupName="output" Content="Excel" Checked="RadioBtnOutputChecked"/>
+                <Grid Width="15"/>
+                <RadioButton x:Name="m_markDown" GroupName="output" Content="MarkDown" Checked="RadioBtnOutputChecked"/>
+                <Grid Width="10"/>
+                <TextBlock Text="(" VerticalAlignment="Center" Margin="0,0,3,0"><TextBlock.RenderTransform><TranslateTransform Y="-3"/></TextBlock.RenderTransform></TextBlock>
+                <RadioButton x:Name="m_splitFiles" GroupName="fileMode" Content="{x:Static local:Loc.SplitFiles}" Checked="RadioBtnFileModeChecked"/>
+                <Grid Width="15"/>
+                <RadioButton x:Name="m_singleFile" GroupName="fileMode" Content="{x:Static local:Loc.SingleFile}" ToolTip="{x:Static local:Loc.SingleFileToolTip}" Checked="RadioBtnFileModeChecked"/>
+                <TextBlock Text=")" VerticalAlignment="Center" Margin="2,0,0,0"><TextBlock.RenderTransform><TranslateTransform Y="-3"/></TextBlock.RenderTransform></TextBlock>
+                <Grid Width="30"/>
+                <CheckBox x:Name="m_outputImage_flg" Content="{x:Static local:Loc.CheckShowImage}" Click="CheckBoxImageClicked"/>
+                <Grid Width="15"/>
+                <CheckBox x:Name="m_outputListNumber_flg" Content="{x:Static local:Loc.CheckListNumber}" Click="CheckBoxListNumberClicked"/>
+                <Grid Width="15"/>
+                <CheckBox x:Name="m_ignoreTab_flg" Content="{x:Static local:Loc.CheckIgnoreTab}" Click="CheckBoxIgnoreTabClicked"/>
+            </StackPanel>
+
+        </Grid>
+
+        <!-- 3. 余白 -->
+        
+        <!-- 4. 操作ボタン -->
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" x:Name="m_btnConvert" Content="{x:Static local:Loc.ButtonConvert}" Padding="5" Click="BtnConvertClick" IsEnabled="False"/>
+            <Grid Grid.Column="1" Width="5"/>
+            <Button Grid.Column="2" x:Name="m_btnCancel" Content="{x:Static local:Loc.ButtonCancel}" Padding="5" Click="BtnCancelClick" IsEnabled="False"/>
+        </Grid>
+
+        <!-- 5. 余白 -->
+        
+        <!-- 6. プログレスバー -->
+        <ProgressBar Grid.Row="6" x:Name="m_progressBar" Minimum="0" Maximum="100" Height="25"/>
+        <TextBlock Grid.Row="6" x:Name="m_progressBarMsg" Background="Transparent" Foreground="White" FontSize="15" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+
+        <!-- 7. 余白 -->
+        
+        <!-- 8. ログ表示 -->
+        <TextBox Grid.Row="8" x:Name="m_log" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+
+    </Grid>
+</Window>
